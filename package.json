@@ -1,0 +1,25 @@
+{
+  "name": "url-shortener",
+  "version": "1.0.0",
+  "description": "High-performance URL shortener with Cloudflare Workers, Upstash Redis, and Turso DB",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build:frontend": "cd frontend && npm run build",
+    "test": "vitest"
+  },
+  "dependencies": {
+    "@cloudflare/workers-types": "^4.20251211.0",
+    "@libsql/client": "^0.15.15",
+    "@upstash/redis": "^1.35.7",
+    "@upstash/ratelimit": "^2.0.5",
+    "hono": "^4.10.8"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "wrangler": "^4.53.0",
+    "vitest": "^2.1.8"
+  }
+}

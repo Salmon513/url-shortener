@@ -1,0 +1,32 @@
+name = "url-shortener"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+account_id = "114f6d3c5f7f69f64b2a187ce1259914"
+
+# Development settings
+[dev]
+port = 8787
+local_protocol = "http"
+
+# Environment variables (set these in Cloudflare dashboard or use wrangler secret)
+# UPSTASH_REDIS_REST_URL = "your-upstash-redis-url"
+# UPSTASH_REDIS_REST_TOKEN = "your-upstash-redis-token"
+# TURSO_DATABASE_URL = "your-turso-db-url"
+# TURSO_AUTH_TOKEN = "your-turso-auth-token"
+
+# KV Namespace for cold cache (optional, for extremely hot URLs)
+# [[kv_namespaces]]
+# binding = "URL_CACHE"
+# id = "your-kv-namespace-id"
+
+# Rate limiting configuration
+[vars]
+RATE_LIMIT_REQUESTS = "100"
+RATE_LIMIT_WINDOW = "60"
+SHORT_CODE_LENGTH = "6"
+BASE_URL = "https://url-shortener.salmondommeti-1634.workers.dev"
+
+# Production environment
+[env.production]
+vars = { RATE_LIMIT_REQUESTS = "100", RATE_LIMIT_WINDOW = "60", SHORT_CODE_LENGTH = "7" }
